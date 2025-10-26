@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment barz murphy - Elegant Blue</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a192f 0%, #172a45 100%);
+            color: #e6f1ff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #64ffda, #4cc9f0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #a8b2d1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .payment-section {
+            background: rgba(23, 42, 69, 0.7);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .payment-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            color: #64ffda;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .payment-card {
+            background: rgba(10, 25, 47, 0.8);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        .payment-card:hover {
+            background: rgba(10, 25, 47, 0.9);
+            border-color: rgba(100, 255, 218, 0.3);
+        }
+
+        .payment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .payment-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+
+        .dana { background: linear-gradient(135deg, #108ee9, #0a6ebd); }
+        .gopay { background: linear-gradient(135deg, #00aa13, #008a0f); }
+        .ovo { background: linear-gradient(135deg, #4c2b87, #3a2168); }
+        .seabank { background: linear-gradient(135deg, #1e40af, #1e3a8a); }
+
+        .payment-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .payment-details {
+            margin-top: 1rem;
+        }
+
+        .detail-item {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #a8b2d1;
+            min-width: 80px;
+        }
+
+        .detail-value {
+            font-weight: 500;
+            color: #e6f1ff;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: rgba(100, 255, 218, 0.1);
+            border: 1px solid rgba(100, 255, 218, 0.3);
+            color: #64ffda;
+            border-radius: 6px;
+            padding: 4px 10px;
+            margin-left: 10px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: rgba(100, 255, 218, 0.2);
+        }
+
+        .instructions {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        .instructions-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            color: #64ffda;
+            display: flex;
+            align-items: center;
+        }
+
+        .instructions-title i {
+            margin-right: 8px;
+        }
+
+        .instructions-list {
+            padding-left: 1.5rem;
+        }
+
+        .instructions-list li {
+            margin-bottom: 0.5rem;
+            color: #a8b2d1;
+        }
+
+        .qris-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .qris-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .qris-card {
+            background: rgba(10, 25, 47, 0.8);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            max-width: 300px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        .qris-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border-color: rgba(100, 255, 218, 0.3);
+        }
+
+        .qris-image {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .qris-label {
+            font-weight: 600;
+            color: #64ffda;
+            margin-top: 0.5rem;
+        }
+
+        .only-dana {
+            color: #ff6b6b;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            color: #a8b2d1;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(100, 255, 218, 0.1);
+            width: 100%;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(100, 255, 218, 0.9);
+            color: #0a192f;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.4s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 768px) {
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+            
+            .qris-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Payment Gateway</h1>
+            <p class="subtitle">Silakan pilih metode pembayaran yang tersedia dan transfer sesuai dengan nominal yang tertera.</p>
+        </header>
+
+        <section class="payment-section">
+            <h2 class="section-title"><i class="fas fa-credit-card"></i> Transfer Bank & E-Wallet</h2>
+            <div class="payment-methods">
+                <!-- DANA -->
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon dana">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="payment-name">DANA</div>
+                    </div>
+                    <div class="payment-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Nomor:</span>
+                            <span class="detail-value">083151041752</span>
+                            <button class="copy-btn" onclick="copyToClipboard('083151041752')">Salin</button>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">A/N:</span>
+                            <span class="detail-value">M.AKBAR</span>
+                        </div>
+                    </div>
+                    <div class="instructions">
+                        <div class="instructions-title">
+                            <i class="fas fa-info-circle"></i> Cara Pembayaran:
+                        </div>
+                        <ol class="instructions-list">
+                            <li>Buka aplikasi DANA di ponsel Anda</li>
+                            <li>Pilih menu "Kirim" atau "Transfer"</li>
+                            <li>Masukkan nomor 083151041752</li>
+                            <li>Pastikan nama penerima: M.AKBAR</li>
+                            <li>Masukkan nominal yang ingin ditransfer</li>
+                            <li>Konfirmasi dan selesaikan transaksi</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- GOPAY -->
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon gopay">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="payment-name">GOPAY</div>
+                    </div>
+                    <div class="payment-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Nomor:</span>
+                            <span class="detail-value">083151041752</span>
+                            <button class="copy-btn" onclick="copyToClipboard('083151041752')">Salin</button>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">A/N:</span>
+                            <span class="detail-value">WARTI</span>
+                        </div>
+                    </div>
+                    <div class="instructions">
+                        <div class="instructions-title">
+                            <i class="fas fa-info-circle"></i> Cara Pembayaran:
+                        </div>
+                        <ol class="instructions-list">
+                            <li>Buka aplikasi Gojek di ponsel Anda</li>
+                            <li>Pilih menu "Bayar" atau "GoPay"</li>
+                            <li>Pilih "Transfer"</li>
+                            <li>Masukkan nomor 083151041752</li>
+                            <li>Pastikan nama penerima: WARTI</li>
+                            <li>Masukkan nominal yang ingin ditransfer</li>
+                            <li>Konfirmasi dan selesaikan transaksi</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- OVO -->
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon ovo">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="payment-name">OVO</div>
+                    </div>
+                    <div class="payment-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Nomor:</span>
+                            <span class="detail-value">083151041752</span>
+                            <button class="copy-btn" onclick="copyToClipboard('083151041752')">Salin</button>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">A/N:</span>
+                            <span class="detail-value">WARTI</span>
+                        </div>
+                    </div>
+                    <div class="instructions">
+                        <div class="instructions-title">
+                            <i class="fas fa-info-circle"></i> Cara Pembayaran:
+                        </div>
+                        <ol class="instructions-list">
+                            <li>Buka aplikasi OVO di ponsel Anda</li>
+                            <li>Pilih menu "Transfer"</li>
+                            <li>Pilih "Ke Sesama OVO"</li>
+                            <li>Masukkan nomor 083151041752</li>
+                            <li>Pastikan nama penerima: WARTI</li>
+                            <li>Masukkan nominal yang ingin ditransfer</li>
+                            <li>Konfirmasi dan selesaikan transaksi</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- SEABANK -->
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon seabank">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="payment-name">SEABANK</div>
+                    </div>
+                    <div class="payment-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Nomor:</span>
+                            <span class="detail-value">901824018945</span>
+                            <button class="copy-btn" onclick="copyToClipboard('901824018945')">Salin</button>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">A/N:</span>
+                            <span class="detail-value">M.AKBAR FAJRI</span>
+                        </div>
+                    </div>
+                    <div class="instructions">
+                        <div class="instructions-title">
+                            <i class="fas fa-info-circle"></i> Cara Pembayaran:
+                        </div>
+                        <ol class="instructions-list">
+                            <li>Buka aplikasi SeaBank di ponsel Anda</li>
+                            <li>Pilih menu "Transfer"</li>
+                            <li>Pilih "Transfer ke Bank Lain" atau "Transfer Sesama SeaBank"</li>
+                            <li>Masukkan nomor rekening 901824018945</li>
+                            <li>Pastikan nama penerima: M.AKBAR FAJRI</li>
+                            <li>Masukkan nominal yang ingin ditransfer</li>
+                            <li>Konfirmasi dan selesaikan transaksi</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="payment-section qris-section">
+            <h2 class="section-title"><i class="fas fa-qrcode"></i> QRIS Payment</h2>
+            <div class="qris-container">
+                <div class="qris-card">
+                    <img src="https://www.dropbox.com/scl/fi/u14c83jyq17s8mqwndn40/QRIS.png?rlkey=014uejgq3u2g55rwhii30vf2a&st=ldz5bglk&dl=1" alt="QRIS" class="qris-image">
+                    <div class="qris-label">QRIS All Payment</div>
+                    <div class="instructions">
+                        <div class="instructions-title">
+                            <i class="fas fa-info-circle"></i> Cara Pembayaran:
+                        </div>
+                        <ol class="instructions-list">
+                            <li>Buka aplikasi e-wallet atau mobile banking yang mendukung QRIS</li>
+                            <li>Pilih menu "Scan QR" atau "Bayar dengan QR"</li>
+                            <li>Arahkan kamera ke kode QR di atas</li>
+                            <li>Masukkan nominal yang ingin dibayar</li>
+                            <li>Konfirmasi dan selesaikan pembayaran</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="qris-card">
+                    <img src="https://www.dropbox.com/scl/fi/jdymzi7qt2pwfxoo8n13s/qr_ID1024350650213_05.06.25_174914101_1749141016967.jpeg?rlkey=csaclle8ue6wajjedmcfiulor&st=80lkfxaq&dl=1" alt="QRIS DANA" class="qris-image">
+                    <div class="qris-label">QRIS DANA</div>
+                    <div class="only-dana">ONLY DANA</div>
+                    <div class="instructions">
+                        <div class="instructions-title">
+                            <i class="fas fa-info-circle"></i> Cara Pembayaran:
+                        </div>
+                        <ol class="instructions-list">
+                            <li>Buka aplikasi DANA di ponsel Anda</li>
+                            <li>Pilih menu "Scan" atau "Bayar dengan QR"</li>
+                            <li>Arahkan kamera ke kode QR di atas</li>
+                            <li>Masukkan nominal yang ingin dibayar</li>
+                            <li>Konfirmasi dan selesaikan pembayaran</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2023 Payment Gateway. Semua transaksi akan diproses secara otomatis.</p>
+        <p>Jika mengalami kendala, hubungi customer service kami.</p>
+    </footer>
+
+    <div class="notification" id="notification">Nomor berhasil disalin!</div>
+
+    <script>
+        function copyToClipboard(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            
+            // Show notification
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
